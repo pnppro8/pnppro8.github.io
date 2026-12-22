@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <p class="eyebrow">Messaging test</p>
+        <h1>SMS with fallback</h1>
+        <p class="lede">Send a test message. If SMS fails, it falls back to email, then to a push notification.</p>
+      </header>
+    
+      <div class="layout">
+        <section class="card" aria-labelledby="compose-heading">
+          <h2 id="compose-heading">Compose</h2>
+          <form id="sms-form" class="form" novalidate>
+            <div class="field">
+              <label for="recipient">Recipient</label>
+              <input id="recipient" name="recipient" type="tel" inputmode="tel" autocomplete="tel" placeholder="+639#########" value="+639171234567" aria-describedby="recipient-hint recipient-error" required>
+              <p id="recipient-hint" class="hint">Philippine mobile: +639 followed by 9 digits.</p>
+              <p id="recipient-error" class="error" aria-live="polite"></p>
+            </div>
+    
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="3" maxlength="160" aria-describedby="message-counter message-error" required>Your verification code is 123456</textarea>
+              <p id="message-counter" class="hint"></p>
+              <p id="message-error" class="error" aria-live="polite"></p>
+            </div>
+    
+            <div class="field">
+              <label for="fallback-email">Fallback email <span class="optional">(optional)</span></label>
+              <input id="fallback-email" name="fallbackEmail" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="email-hint email-error">
+              <p id="email-hint" class="hint">Used if the SMS step fails.</p>
+              <p id="email-error" class="error" aria-live="polite"></p>
+            </div>
+    
+            <fieldset class="simulate">
+              <legend>Simulate failures</legend>
+              <label class="check"><input type="checkbox" name="fail" value="sms"> SMS gateway is down</label>
+              <label class="check"><input type="checkbox" name="fail" value="email"> Email provider is down</label>
+              <label class="check"><input type="checkbox" name="fail" value="push"> Push service is down</label>
+            </fieldset>
+    
+            <div class="actions">
+              <button type="submit" class="btn" id="submit-btn">Send test</button>
+            </div>
+          </form>
+        </section>
+    
+        <section class="card" aria-labelledby="chain-heading">
+          <h2 id="chain-heading">Fallback chain</h2>
+          <ol id="chain" class="chain"></ol>
+        </section>
+    
+        <section class="card" aria-labelledby="payload-heading">
+          <h2 id="payload-heading">Request</h2>
+          <pre id="payload" class="code"></pre>
+          <div class="card-actions">
+            <button type="button" class="btn btn--secondary" id="download-request">Download request</button>
+          </div>
+        </section>
+    
+        <section class="card" aria-labelledby="log-heading">
+          <h2 id="log-heading">Activity</h2>
+          <ul id="log" class="log" aria-live="polite"></ul>
+          <div class="card-actions">
+            <button type="button" class="btn btn--secondary" id="download-log">Download log</button>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script src="./script.js"></script>
+  </body>
+</html>
