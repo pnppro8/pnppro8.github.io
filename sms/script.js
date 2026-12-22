@@ -1,5 +1,7 @@
-const ROUTE = 'https://smsapiph.onrender.com/api/v1/send/sms';
 const API_KEY = 'sk-2b10f24rk0txskonmdeqgb2otda7if3s';
+const ROUTE = 'https://smsapiph.onrender.com/api/v1/send/sms';
+const HEALTH_ROUTE = 'https://smsapiph.onrender.com/api/health';
+const API_KEY = 'YOUR_API_KEY';
 const SMS_LIMIT = 160;
 const MAX_LOG_ENTRIES = 20;
 const RECIPIENT_PATTERN = /^\+639\d{9}$/;
@@ -61,6 +63,11 @@ function mockProvider(label, shouldFail) {
 
 const PROVIDERS = {
   sms: async (values) => {
+    const healthResponse = await fetch(HEALTH_ROUTE, { method: 'GET' });
+    if (!healthResponse.ok) {
+      throw new Error(`SMS API health check returned ${healthResponse.status}`);
+    }
+
     const response = await fetch(ROUTE, {
       method: 'POST',
       headers: {
@@ -318,4 +325,7 @@ function init() {
 }
 
 init();
+
+
+
 
