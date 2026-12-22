@@ -1,4 +1,5 @@
-const ROUTE = '/api/v1/send/sms';
+const ROUTE = 'https://smsapiph.onrender.com/api/v1/send/sms';
+const API_KEY = 'sk-2b10f24rk0txskonmdeqgb2otda7if3s';
 const SMS_LIMIT = 160;
 const MAX_LOG_ENTRIES = 20;
 const RECIPIENT_PATTERN = /^\+639\d{9}$/;
@@ -63,8 +64,8 @@ const PROVIDERS = {
     const response = await fetch(ROUTE, {
       method: 'POST',
       headers: {
+        'x-api-key': API_KEY,
         'Content-Type': 'application/json',
-        'x-api-key':'sk-2b10f24rk0txskonmdeqgb2otda7if3s'
       },
       body: JSON.stringify({
         recipient: values.recipient,
@@ -144,6 +145,7 @@ function renderPayload(values) {
   const body = JSON.stringify({ recipient: values.recipient, message: values.message }, null, 2);
   els.payload.textContent = [
     `POST ${ROUTE}`,
+    'x-api-key: YOUR_API_KEY',
     'Content-Type: application/json',
     '',
     body,
@@ -316,3 +318,4 @@ function init() {
 }
 
 init();
+
